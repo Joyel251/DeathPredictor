@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Death Predictor</title>
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <img src="logo.png" alt="Death Predictor logo" class="brand brand-fixed" />
+  <h1>Death Predictor</h1>
+  <p class="sub">For entertainment only — no data leaves your browser.</p>
+
+    <div id="form" class="card">
+      <div class="row">
+  <label>Name*<input id="name" placeholder="Enter your name" maxlength="60" required></label>
+  <label>Age*<input id="age" type="number" min="0" max="120" placeholder="Enter your age" required></label>
+        <label>Gender<select id="gender">
+          <option>Unspecified</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Other</option>
+        </select></label>
+        <label>Location<input id="loc" placeholder="City, Country" maxlength="80"></label>
+  <label>Favorite Food*<input id="food" placeholder="Enter your favorite food" maxlength="80" required></label>
+        <label>Diet Type
+          <select id="diet">
+            <option value="balanced">Balanced</option>
+            <option value="fast-food">Fast food</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="high-sugar">High sugar</option>
+            <option value="junk">Junk</option>
+            <option value="homemade">Homemade</option>
+            <option value="mixed">Mixed</option>
+          </select>
+        </label>
+    <label>Average Sleep (hours/night)<input id="sleep" type="number" min="0" max="24" step="0.5" placeholder="7.5" required></label>
+    <label>Photo<input id="photo" type="file" accept="image/*" required></label>
+      </div>
+      <div class="act"><button id="go" class="primary">Predict</button><button id="clr">Clear</button></div>
+    </div>
+
+    <div id="result" class="card hidden">
+      <div class="center">
+        <div class="avatar-wrap spooky">
+          <img id="reaper" src="death.png" alt="Death" class="reaper hidden"/>
+          <img id="avatar" alt="preview"/>
+          <div id="speech" class="speech hidden"></div>
+        </div>
+        <h2 id="who">Your Prediction</h2>
+        <p id="meta" class="eta"></p>
+      </div>
+      <div class="center">
+    <p class="eta"><strong>Death Arrives in</strong></p>
+        <div class="timer">
+          <div class="seg"><b id="d">0</b><small>Days</small></div>
+          <div class="seg"><b id="h">00</b><small>Hours</small></div>
+          <div class="seg"><b id="m">00</b><small>Minutes</small></div>
+          <div class="seg"><b id="s">00</b><small>Seconds</small></div>
+        </div>
+        <p class="eta">Exact: <span id="eta"></span></p>
+        <div class="act center"><button id="back">Edit</button><button id="reset" class="danger">Reset</button></div>
+      </div>
+    </div>
+
+    <p class="center eta footnote">© <span id="year"></span> Just for fun</p>
+  </div>
+
+  <script defer src="script.js"></script>
+  <div id="screen-fade" class="screen-fade hidden" aria-hidden="true">
+    <div id="end-text" class="end-text hidden">NEXT??</div>
+  </div>
+</body>
+</html>
